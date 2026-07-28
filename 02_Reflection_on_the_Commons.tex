@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath, amssymb}
+\usepackage{tikz}
+\usepackage{hyperref}
+\title{Reflection on the Commons}
+\author{Amal Varghese}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent \textbf{Note:} The following sections are my handwritten notes transcribed based on the Delhi University CBCS LOCF BA Honors Curriculum for Development Economics. The material synthesizes key concepts, historical contexts, comparative analyses, and readings covered in the curriculum.
+\end{abstract}
+\section{Three Influential Models of Common-Pool Resources}
+
+What one observes in the world is that neither the state nor the market is uniformly successful in enabling individuals to sustain long-term productive use of natural resource systems. Three influential models frame the debate.
+
+\subsection{Tragedy of the Commons (Garrett Hardin, 1968)}
+\textbf{Concept:} the tragedy of the commons occurs when individuals, acting independently according to their own self-interest, overuse and deplete a shared resource --- even though doing so is in no one's long-term interest.
+
+\textbf{Example:} consider a common grazing field shared by herders. Each herder benefits from adding more cattle, since the individual gain from an extra animal exceeds the herder's own share of the cost of overgrazing. Over time this leads to overgrazing, soil degradation, and collapse of the resource.
+
+\textbf{Key insight:} the absence of defined property rights or regulation leads to overexploitation, because individuals do not internalize the negative externality their actions impose on others.
+
+\subsection{Prisoner's Dilemma in Common Resources}
+\textbf{Concept:} game theory can explain how individuals seeking to maximize personal benefit fail to cooperate even when cooperation would yield a better outcome for the group.
+
+\textbf{Example:} fisheries are a classic illustration. If all fishermen agree to fish at sustainable levels, the fish population remains stable and everyone benefits; however, each fisherman has an individual incentive to overfish, believing their own additional catch will not significantly affect the population. If all reason this way, overfishing results, leading to depletion.
+
+\textbf{Key insight:} mutual trust and communication are essential for avoiding the prisoner's-dilemma outcome; without them, individuals prioritize short-term gains over collective long-term sustainability.
+
+\subsection{Ostrom's Institutional Analysis (Elinor Ostrom, 1990)}
+\textbf{Concept:} Ostrom challenged the inevitability of the tragedy of the commons, showing that communities can self-organize to manage common-pool resources sustainably through rules, norms, and cooperation.
+
+\textbf{Example:} irrigation systems in small farming communities. Farmers often create rules for water distribution, enforce penalties for violations, and ensure equitable access --- in parts of Nepal, for instance, local communities have managed irrigation systems for centuries without external enforcement.
+
+\textbf{Key insight:} Ostrom identified eight design principles for managing common-pool resources, including clearly defined boundaries, collective decision-making, effective monitoring, and graduated sanctions for rule violators. These principles emphasize the importance of localized solutions and governance structures in preventing resource depletion.
+
+\section{The Hardin Herder Game}
+
+\subsection{Default Game}
+Suppose the maximum number of animals that can graze is $L$, and there are two grazers (players). Payoffs (player~1, player~2) are:
+\begin{itemize}
+    \item Both \textbf{cooperate} (each grazes $L/2$): payoff $(10, 10)$.
+    \item One \textbf{defects} (grazes $l > L/2$) while the other cooperates (grazes $L/2$): payoffs $(-1, 11)$ or $(11, -1)$, respectively --- the defector gains at the cooperator's expense.
+    \item Both \textbf{defect} (each grazes $l > L/2$): payoff $(0, 0)$.
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Player 2: Cooperate} & \textbf{Player 2: Defect} \\
+\midrule
+\textbf{Player 1: Cooperate} & $(10, 10)$ & $(-1, 11)$ \\
+\textbf{Player 1: Defect} & $(11, -1)$ & $(0, 0)$ \\
+\bottomrule
+\end{tabular}
+\caption{Default Hardin herder game.}
+\end{table}
+
+\noindent Thus (Defect, Defect) becomes the Nash equilibrium, even though it is Pareto inferior to (Cooperate, Cooperate) --- individually rational strategies lead to a collectively irrational outcome. This is the standard prisoner's-dilemma structure applied to grazing.
+
+\subsection{Central Authority Game with Complete Information}
+Suppose a central authority imposes a penalty of 2 on any herder who plays Defect. The payoff associated with Defect is reduced by 2 accordingly: 11 becomes 9, and 0 becomes $-2$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Player 2: Cooperate} & \textbf{Player 2: Defect} \\
+\midrule
+\textbf{Player 1: Cooperate} & $(10, 10)$ & $(-1, 9)$ \\
+\textbf{Player 1: Defect} & $(9, -1)$ & $(-2, -2)$ \\
+\bottomrule
+\end{tabular}
+\caption{Central authority game, complete information, penalty $=2$.}
+\end{table}
+
+\subsection{Central Authority Game with Incomplete Information}
+Now suppose the central authority (CA) has incomplete information about the herders' actions. The CA punishes defections with probability $y$ and fails to punish with probability $(1-y)$ (a Type~I error); it punishes cooperative actions (mistakenly) with probability $x$, and does not punish them with probability $(1-x)$.
+
+The expected payoff to player~1 when both cooperate, given a penalty of 2, is computed as follows: with probability $x$ the (cooperating) agent is mistakenly punished and receives $10 - 2$; with probability $(1-x)$ the agent is correctly left unpunished and receives $10$. Hence
+\[
+\text{Expected payoff} = x(10-2) + (1-x)(10) = 10x - 2x + 10 - 10x = 8x + 10(1-x) = 10 - 2x,
+\]
+and analogous expressions apply to the other cells of the matrix (adjusting for whether each action is Cooperate or Defect and whether the relevant error probability is $x$ or $y$):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \textbf{Player 2: Cooperate} & \textbf{Player 2: Defect} \\
+\midrule
+\textbf{Player 1: Cooperate} & $(10-2x,\ 10-2x)$ & $(-1-2x,\ 11-2y)$ \\
+\textbf{Player 1: Defect} & $(11-2y,\ -1-2x)$ & $(-2y,\ -2y)$ \\
+\bottomrule
+\end{tabular}
+\caption{Central authority game, incomplete information, penalty $=2$, error probabilities $x$ (on cooperators) and $y$ (on defectors).}
+\end{table}
+
+Depending on the values of $x$ and $y$, the payoffs may be such that (Defect, Defect) remains the dominant-strategy equilibrium, which is again Pareto inferior. When $x=0$ and $y=1$ --- i.e.\ the central agency makes no enforcement errors --- the game reduces exactly to the complete-information game above. However, when the central agency lacks complete information and, say, imposes both types of sanctions correctly with probability $0.7$ (i.e.\ $x = 0.3$, $y = 0.7$), the resulting payoffs again place the herders in a prisoner's-dilemma structure: herders will again defect (overgraze) rather than cooperate.
+
+\section{Leviathan as the Only Way}
+
+The idea of ``Leviathan as the only way'' is rooted in Thomas Hobbes' \emph{Leviathan} (1651): a strong, centralized authority is necessary to prevent chaos and ensure proper management of resources and social order. In the context of common-pool resources, this has been discussed in relation to the tragedy of the commons and the need for governance mechanisms to prevent overexploitation.
+
+\textbf{Core idea:} where individuals act in self-interest without regard for the collective good, Hobbesian philosophy holds that only a Leviathan --- a powerful authority, typically the state --- can enforce rules effectively and prevent depletion.
+
+\textbf{Connection to the tragedy of the commons:} Hardin's 1968 essay argued that, absent external control or governance, common resources would inevitably be overexploited, and proposed ``mutual coercion, mutually agreed upon'' (e.g.\ government regulation or privatization) as a solution --- aligning closely with the Hobbesian Leviathan.
+
+\textbf{Example --- overfishing in international waters:} absent a governing body, countries overfish shared waters, depleting stocks. A ``Leviathan'' here could take the form of international treaties or organizations such as the United Nations Convention on the Law of the Sea (UNCLOS), imposing restrictions on fishing practices to ensure sustainability.
+
+\textbf{Criticism:} the Leviathan approach assumes centralized authority is the \emph{only} viable solution, which can produce excessive bureaucracy or infringe on individual freedoms. Ostrom, for example, showed that local communities can often self-regulate shared resources effectively without a central authority. While Leviathan-style intervention emphasizes the necessity of external control, it is not the only solution: localized governance, social norms, and cooperative behavior can also play pivotal roles, depending on context. In scenarios where cooperation is unlikely or impossible, however, a strong central authority may indeed be the most viable approach.
+
+\section{Alternative Institutional Solutions}
+
+\subsection{Imposition of Private Property}
+This approach suffers from three major drawbacks:
+\begin{enumerate}
+    \item Costs must be incurred for investment in fences, maintenance, monitoring, and sanctions.
+    \item Uncertainty surrounds many common-pool resources, and even if markets for them could be established, insurance would require additional costs.
+    \item The approach is poorly suited to non-stationary resources such as water or fisheries.
+\end{enumerate}
+
+\subsection{Self-Financed Contract Enforcement}
+In the context of Hardin's herder game, herders can instead make a binding contract committing themselves to a cooperative strategy. This is represented by adding one parameter --- the cost of enforcing the agreement, denoted $e$ --- to the payoffs, along with a corresponding strategy in each herder's strategy set. Contracts are enforceable only if agreed upon unanimously; consequently, the only feasible agreement and equilibrium of the resulting game is for both herders to share equally both the sustainable yield of the meadow \emph{and} the cost of enforcing the agreement, as long as each herder's share of the cost is less than the payoff from mutual cooperation (here, $10$). Formally, players can always guarantee themselves at least the (Defect, Defect) payoff; if the enforcer charges a fee equal to or greater than $\Pi(C,C) - \Pi(D,D)$, neither player will agree to sign the contract.
+\begin{figure}[htpb]
+    \centering
+    % Scale can be adjusted if the tree is too wide for your margins
+    \begin{tikzpicture}[
+        scale=0.9, 
+        font=\sffamily\small,
+        payoff/.style={anchor=south, yshift=0.1cm, align=center},
+        % Style for the dashed information set boxes
+        infobox/.style={draw, dashed, inner sep=4pt, thick}
+    ]
+
+    % Custom command for the vertical payoff vectors
+    \newcommand{\pay}[2]{\left| \begin{matrix} #1 \\ #2 \end{matrix} \right|}
+
+    % ---------------------------------------------------------
+    % LEVEL 0 (Root)
+    % ---------------------------------------------------------
+    \node (N0) at (0,0) {1};
+    \draw[dashed, thick] (-0.3, -0.3) rectangle (0.3, 0.3);
+
+    % ---------------------------------------------------------
+    % LEVEL 1
+    % ---------------------------------------------------------
+    \node (P2L) at (-4, 3) {2};
+    \node (P2R) at (4, 3) {2};
+    % Large dashed information set for Player 2
+    \draw[dashed, thick] (-4.5, 2.6) rectangle (4.5, 3.4);
+
+    % Branches from Root
+    \draw (N0) -- (P2L) node[midway, above left] {A};
+    \draw (N0) -- (P2R) node[midway, above right] {$\sim$A};
+
+    % Early Payoff Branch (Left side)
+    \draw (P2L) -- (-6.5, 7.5) node[midway, above left] {A};
+    \node[payoff] at (-6.5, 7.5) {$\pay{10-\frac{e}{2}}{10-\frac{e}{2}}$};
+
+    % Inner Branches to Subgames
+    \draw (P2L) -- (-2, 6) node[midway, above right] {$\sim$A};
+    \draw (P2R) -- (2, 6) node[midway, above left] {A};
+    \draw (P2R) -- (6, 6) node[midway, above right] {$\sim$A};
+
+
+    % ---------------------------------------------------------
+    % SUBGAME 1 (Left)
+    % ---------------------------------------------------------
+    \node (S1_1) at (-2, 6) {1};
+    \draw[dashed, thick] (-2.3, 5.7) rectangle (-1.7, 6.3);
+
+    \node (S1_2L) at (-3, 8) {2};
+    \node (S1_2R) at (-1, 8) {2};
+    \draw[dashed, thick] (-3.4, 7.6) rectangle (-0.6, 8.4);
+
+    \draw (S1_1) -- (S1_2L) node[midway, above left] {C};
+    \draw (S1_1) -- (S1_2R) node[midway, above right] {D};
+
+    \draw (S1_2L) -- (-3.5, 9.5) node[midway, above left] {C};
+    \draw (S1_2L) -- (-2.5, 9.5) node[midway, above right] {D};
+    \node[payoff] at (-3.5, 9.5) {$\pay{10}{10}$};
+    \node[payoff] at (-2.5, 9.5) {$\pay{-1}{11}$};
+
+    \draw (S1_2R) -- (-1.5, 9.5) node[midway, above left] {C};
+    \draw (S1_2R) -- (-0.5, 9.5) node[midway, above right] {D};
+    \node[payoff] at (-1.5, 9.5) {$\pay{11}{-1}$};
+    \node[payoff] at (-0.5, 9.5) {$\pay{0}{0}$};
+
+
+    % ---------------------------------------------------------
+    % SUBGAME 2 (Center)
+    % ---------------------------------------------------------
+    \node (S2_1) at (2, 6) {1};
+    \draw[dashed, thick] (1.7, 5.7) rectangle (2.3, 6.3);
+
+    \node (S2_2L) at (1, 8) {2};
+    \node (S2_2R) at (3, 8) {2};
+    \draw[dashed, thick] (0.6, 7.6) rectangle (3.4, 8.4);
+
+    \draw (S2_1) -- (S2_2L) node[midway, above left] {C};
+    \draw (S2_1) -- (S2_2R) node[midway, above right] {D};
+
+    \draw (S2_2L) -- (0.5, 9.5) node[midway, above left] {C};
+    \draw (S2_2L) -- (1.5, 9.5) node[midway, above right] {D};
+    \node[payoff] at (0.5, 9.5) {$\pay{10}{10}$};
+    \node[payoff] at (1.5, 9.5) {$\pay{-1}{11}$};
+
+    \draw (S2_2R) -- (2.5, 9.5) node[midway, above left] {C};
+    \draw (S2_2R) -- (3.5, 9.5) node[midway, above right] {D};
+    \node[payoff] at (2.5, 9.5) {$\pay{11}{-1}$};
+    \node[payoff] at (3.5, 9.5) {$\pay{0}{0}$};
+
+
+    % ---------------------------------------------------------
+    % SUBGAME 3 (Right)
+    % ---------------------------------------------------------
+    \node (S3_1) at (6, 6) {1};
+    \draw[dashed, thick] (5.7, 5.7) rectangle (6.3, 6.3);
+
+    \node (S3_2L) at (5, 8) {2};
+    \node (S3_2R) at (7, 8) {2};
+    \draw[dashed, thick] (4.6, 7.6) rectangle (7.4, 8.4);
+
+    \draw (S3_1) -- (S3_2L) node[midway, above left] {C};
+    \draw (S3_1) -- (S3_2R) node[midway, above right] {D};
+
+    \draw (S3_2L) -- (4.5, 9.5) node[midway, above left] {C};
+    \draw (S3_2L) -- (5.5, 9.5) node[midway, above right] {D};
+    \node[payoff] at (4.5, 9.5) {$\pay{10}{10}$};
+    \node[payoff] at (5.5, 9.5) {$\pay{-1}{11}$};
+
+    \draw (S3_2R) -- (6.5, 9.5) node[midway, above left] {C};
+    \draw (S3_2R) -- (7.5, 9.5) node[midway, above right] {D};
+    \node[payoff] at (6.5, 9.5) {$\pay{11}{-1}$};
+    \node[payoff] at (7.5, 9.5) {$\pay{0}{0}$};
+
+    \end{tikzpicture}
+    \caption{Extensive-form game with simultaneous subgames.}
+\end{figure}
+\textbf{Limitations of this solution:}
+\begin{itemize}
+    \item It might be possible for herders to hire a private agent as enforcer; with self-financed enforcement, participants exercise greater control over decisions than in the earlier games, and if several arbitrators can offer enforcement services, the payoff-dominant equilibrium is to agree on whichever arbitrator enforces the contract at the lowest $e$.
+    \item Games in which enforcers have been arranged by mutual agreement may be mistaken --- by analysts and public officials alike --- for games in which there has been \emph{no} agreement on how to cooperate or enforce agreements. For example, when the enforcement mechanism is not an external government agency, some analysts presume there is no enforcement at all.
+    \item There can also be problems where herders underestimate or overestimate the meadow's carrying capacity, or where their own monetary system for side payments breaks down.
+\end{itemize}
+
+\subsection{Centrist vs.\ Private-Property Perspectives}
+Centrists presume that unified authorities will operate in the field as they have been designed to do in theory. Advocates of the private-property approach presume that the most efficient use patterns for common-pool resources will actually result from dividing the right to access and control them. Empirical evidence suggests the latter is often more efficient, though this depends heavily on context. There are also recent (and questionable) advocacies for ``institution-free institutions'' --- but an assertion that central authority is necessary tells us nothing about how a central agency should be maintained, how it obtains information, or how its agents should be selected, motivated, rewarded, or sanctioned.
+
+\section{Policies as Metaphors}
+
+An important challenge facing policy scientists is developing theories of human organization based on a realistic assessment of human capabilities and limitations across a variety of situations. An empirically validated theory of human organization is an essential ingredient of any policy science. Theoretical inquiry involves a search for regularities: abstraction from the complexities of field settings, positing of theoretical variables, and further abstraction and simplification for finer analysis. The power of a theory is exactly proportional to the diversity of situations it can explain --- though models built from any given theory are limited further still, since many parameters must be fixed within a model rather than allowed to vary.
+
+An adequately specified theory of collective action, whereby a group of principals can organize themselves voluntarily to retain the residuals of their own efforts, remains absent. Until such a theoretical explanation --- grounded in human choice, for self-organized and self-governed enterprises --- is fully developed and accepted, major policy decisions will likely continue to be made under the presumption that individuals cannot organize themselves and must always be organized by external authorities.
+
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{banerjee2006}
+Banerjee, A., Benabou, R., \& Mookerjee, D. (eds.). (2006). \emph{Understanding poverty}. Oxford University Press.
+
+\bibitem{bardhan2010}
+Bardhan, P. (2010). \emph{Awakening giants, feet of clay: Assessing the economic rise of China and India}. Oxford University Press.
+
+\bibitem{basu2007}
+Basu, K. (2007). \emph{The Oxford companion to economics in India}. Oxford University Press.
+
+\bibitem{dasgupta2007}
+Dasgupta, P. (2007). \emph{Economics: A very short introduction}. Oxford University Press.
+
+\bibitem{deaton2013}
+Deaton, A. (2013). \emph{The great escape: Health, wealth and the origins of inequality}. Princeton University Press.
+
+\bibitem{hirschman1992}
+Hirschman, A. (1992). \emph{Rival views of market society and other essays}. Ch. 3: ``Linkages in Economic Development''. Harvard University Press.
+
+\bibitem{hdr}
+Human Development Report. Relevant years.
+
+\bibitem{olson1996}
+Olson, M. (1996). Big bills left on the sidewalk: Why some nations are rich, and others poor. \emph{Journal of Economic Perspectives}, 10, 3--24.
+
+\bibitem{ostrom1990}
+Ostrom, E. (1990). \emph{Governing the commons: The evolution of institutions for collective action}. Cambridge University Press.
+
+\bibitem{piketty2014}
+Piketty, T., \& Saez, E. (2014). Inequality in the long run. \emph{Science}, 344.
+
+\bibitem{ray1998}
+Ray, D. (1998). \emph{Development economics}. Princeton University Press.
+
+\bibitem{rodrik2009}
+Rodrik, D. (2009). \emph{One economics, many recipes: Globalization, institutions and economic growth}. Ch. 1: ``Fifty Years of Growth (and lack thereof): An Interpretation''. Princeton University Press.
+
+\bibitem{sen2000}
+Sen, A. (2000). \emph{Development as freedom}. Oxford University Press.
+
+\bibitem{shleifer1993}
+Shleifer, A., \& Vishny, R. (1993). Corruption. \emph{Quarterly Journal of Economics}, 108, 599--617.
+
+\bibitem{todaro2015}
+Todaro, M., \& Smith, S. (2015). \emph{Economic Development}. Pearson.
+
+\end{thebibliography}
+
+\end{document}

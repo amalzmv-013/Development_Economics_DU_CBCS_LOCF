@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\title{Poverty and Inequality}
+\author{Amal Varghese}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent \textbf{Note:} The following sections are my handwritten notes transcribed based on the Delhi University CBCS LOCF BA Honors Curriculum for Economics. The material synthesizes key concepts, historical contexts, comparative analyses, and readings covered in the curriculum.
+\end{abstract}
+\section{Important Formulae}
+
+Throughout, $m$ denotes the number of distinct income classes; $y_j$ denotes the income of class $j$, which contains $n_j$ individuals (with $n = \sum_j n_j$ the total population); $p$ denotes the poverty line; and $i, j, k$ index individuals or income classes as appropriate.
+
+\begin{align*}
+\text{Mean} &= \mu = \frac{1}{n}\sum_{j=1}^{m} n_j y_j \\[4pt]
+\text{Range} &= R = \frac{1}{\mu}(y_{\max} - y_{\min}) \\[4pt]
+\text{Kuznets ratio} &= \frac{\text{Income of top } x\%}{\text{Income of bottom } x\%} \\[4pt]
+\text{Mean Absolute Deviation} &= M = \frac{1}{\mu n}\sum_{j=1}^{m} n_j\, |y_j - \mu| \\[4pt]
+\text{Coefficient of Variation} &= C = \frac{1}{\mu}\sqrt{\sum_{j=1}^{m} \frac{n_j}{n}(y_j - \mu)^2} \\[4pt]
+\text{Gini Coefficient} &= G = \frac{1}{2n^2\mu}\sum_{j=1}^{m}\sum_{k=1}^{m} n_j n_k\, |y_j - y_k|
+\end{align*}
+
+\begin{align*}
+\text{Headcount Ratio} &= HCR = \frac{\text{No. of people poor}}{\text{Total no. of people}} \\[4pt]
+\text{Poverty Gap Ratio} &= PGR = \frac{\sum_{y_i < p} (p - y_i)}{n\,m} \\[4pt]
+\text{Income Gap Ratio} &= IGR = \frac{\sum_{y_i < p} (p - y_i)}{p \cdot HC} \\[4pt]
+\text{Foster--Greer--Thorbecke Index} &= FGT = P_\alpha = \frac{1}{n}\sum \left(\frac{p - y_i}{p}\right)^{\alpha}
+\end{align*}
+
+\noindent Special cases of the FGT index:
+\begin{align*}
+\alpha = 0 &: \quad FGT = HCR \\
+\alpha = 1 &: \quad FGT = PGR \\
+\alpha = 2 &: \quad FGT = HCR\left[\,IGR + (1-IGR)^2 \cdot C\,\right]
+\end{align*}
+where $C$ is the coefficient of variation (of income among the poor).
+
+\section{Why Should We Care About Inequality?}
+
+\begin{itemize}
+    \item \textbf{Intrinsic reason:} on philosophical and ethical grounds, there is no justification for treating individuals unequally.
+    \item \textbf{Functional reason:} inequality reduces the overall growth prospects of an economy.
+\end{itemize}
+
+\subsection{Four Criteria for Inequality Measurement}
+
+Let the inequality index be represented by $I$, with $I = I(y_1, y_2, \ldots, y_n)$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}p{2.6cm}p{5cm}p{6.7cm}@{}}
+\toprule
+\textbf{Principle} & \textbf{Description} & \textbf{Mathematical condition} \\
+\midrule
+Anonymity & It does not matter \emph{who} is earning the income; permutations of income do not matter. &
+$I(y_1,\ldots,y_n) = I(y_n,\ldots,y_1)$ for $y_1<\cdots<y_n$ \\[6pt]
+Population & Cloning the entire population does not alter inequality provided proportions remain the same --- size does not matter, proportion does. &
+$I(y_1,\ldots,y_n) = I(y_1,\ldots,y_n;\,y_1,\ldots,y_n)$ for $y_1<\cdots<y_n$ \\[6pt]
+Relative income & Relative income matters; absolute income does not --- e.g.\ $(2000,4000)$ is equivalent to $(1000,2000)$. This is a strong assumption: utilities are proportional to income. &
+$I(y_1,\ldots,y_n) = I(\lambda y_1,\ldots,\lambda y_n)$ for $y_1<\cdots<y_n$, $\lambda>0$ \\[6pt]
+Dalton & Let $y_1<y_2<\cdots<y_n$, and let there be a \emph{regressive} transfer (a transfer from a not-richer to a not-poorer individual). The resulting income distribution is more unequal. &
+$I(y_1,\ldots,y_i,\ldots,y_j,\ldots,y_n) < I(y_1,\ldots,y_i - \delta,\ldots,y_j+\delta,\ldots,y_n)$ \\
+\bottomrule
+\end{tabular}
+\caption{The four principles used to evaluate inequality indices.}
+\end{table}
+
+\subsection{The Lorenz Curve}
+
+The Lorenz curve plots the cumulative share of national income against the cumulative share of the population, ordered from poorest to richest. The 45$^\circ$ line represents perfect equality; the vertical gap between this line and the actual (necessarily convex) income-distribution curve is the \emph{inequality gap}. For example, a curve might show that the poorest 20\% of the population holds only 5\% of national income, well below the 20\% share that perfect equality would imply.
+
+\textbf{Lorenz criterion:} an inequality measure $I$ is \emph{Lorenz consistent} if, for every pair of income distributions $(y_1,\ldots,y_n)$ and $(z_1,\ldots,z_m)$, $I(y_1,\ldots,y_n) \ge I(z_1,\ldots,z_m)$ whenever the Lorenz curve of $(y_1,\ldots,y_n)$ lies everywhere to the right of that of $(z_1,\ldots,z_m)$.
+
+An inequality measure is Lorenz consistent if and only if it simultaneously satisfies the anonymity, population, relative-income, and Dalton principles. A key limitation of the Lorenz curve is that two distributions cannot be ranked if their Lorenz curves cross. Among the measures listed in Section~1, only the \textbf{coefficient of variation} and the \textbf{Gini coefficient} are Lorenz consistent; the others fail (at least) the Dalton principle.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.50\textwidth]{Figures/lorenz_curve2.png}
+\end{figure}
+
+
+\section{Concerns Regarding Poverty Measurement}
+
+\begin{itemize}
+    \item \textbf{Absolute or relative?} Some aspects of well-being are absolute (e.g.\ an adequate level of food or clothing), while others are relative (e.g.\ acceptable levels of participation in society, owning a car).
+    \item \textbf{Overall expenditure or item-by-item consumption?} There is a dichotomy between the actual consumption basket and overall expenditure --- i.e.\ consumption versus \emph{capacity} to consume.
+    \item \textbf{Households or individuals?} Data are often available only at the household level, with allocation \emph{within} the household potentially skewed; this raises the problem of adult-equivalence scaling and the fixed cost of running a household.
+    \item \textbf{Temporary or chronic?} Poverty measures can exhibit significant fluctuations owing to economic shocks or changes in policy.
+    \item This raises the underlying question: \emph{why do we need a poverty line at all?}
+\end{itemize}
+
+\section{Properties of the Poverty Measures}
+
+\begin{itemize}
+    \item $HCR$ fails to capture the extent to which an individual's income falls below the poverty line: those further from the line are poorer, but $HCR$ is insensitive to this information. As a result, policy driven by $HCR$ is systematically biased in favor of those \emph{nearest} to the poverty line (the ``bang for the buck'' problem).
+    \item One way to offset this bias is to use a measure of the average income shortfall from the poverty line --- this is exactly what $PGR$ does.
+    \item However, $PGR$ can give a misleading impression of poverty in highly unequal but overall wealthy societies with a large number of poor people, since the mean income $m$ can be large enough to understate the true $PGR$.
+    \item $IGR$ addresses this by measuring poverty \emph{relative to the total income needed to eliminate it}, capturing the acuteness of poverty directly. By ignoring the overall wealth of the society, however, it tells us little about how easily the problem could be resolved domestically. Both $PGR$ and $IGR$ avoid the ``bang for the buck'' problem by neglecting the number or fraction of people below the poverty line --- each captures only the per-capita \emph{intensity} of poverty.
+    \item Both the headcount and poverty-gap classes of measures share an additional drawback: neither captures relative deprivation among the poor, and both fail the \textbf{weak transfer principle}\footnote{A transfer of income from any person below the poverty line to anyone less poor, holding the set of the poor unchanged, must raise measured poverty.}.
+    \item Distributional sensitivity can be restored via a variant of $PGR$ that raises the poverty gap to the power $\alpha$, yielding the $FGT$ index --- a more robust measure of poverty. When there is no inequality among the poor, poverty can be expressed purely as a function of $HCR$ and $IGR$. The $FGT$ index satisfies the \textbf{principle of transfer sensitivity}\footnote{A given regressive transfer between two people must matter more if the incomes of both individuals involved are reduced equally.} if and only if $\alpha > 2$, and it also has a convenient decomposability property (across sub-groups of the population).
+\end{itemize}
+
+\section{Piketty and Saez: Income and Wealth Inequality (\emph{Inequality in the Long Run})}
+
+\subsection{Key Historical Trends}
+
+\textbf{Income inequality.} In the early 20th century, Europe exhibited higher income inequality than the United States, with the top 10\% earning 45--50\% of total income. After World War~I and through the mid-20th century, European inequality declined significantly owing to shocks such as wars and depressions together with progressive policies, and the top 10\% income share fell to roughly 30\%. Conversely, the U.S.\ saw income inequality rise after the 1970s, reaching nearly 50\% by the 2010s.
+
+\textbf{Wealth inequality.} Wealth inequality has consistently been more extreme than income inequality, with the top 10\% historically controlling 60--90\% of wealth. Pre-WWI Europe had virtually no ``middle wealth class,'' whereas the U.S.\ maintained a wealth-holding middle class controlling 20--30\% of assets. Post-WWII Europe saw reduced wealth concentration, though it has since rebounded to about 65\%.
+
+\textbf{Wealth-to-income ratios.} European economies show a U-shaped pattern: high ratios pre-WWI, declines through the mid-20th century, and increases again in the 21st century. U.S.\ wealth-to-income ratios have been comparatively stable, reflecting differences in growth rates and savings behavior.
+
+\subsection{Mechanisms Behind Inequality}
+
+\textbf{Economic growth and capital returns.} Wealth grows faster than economic output whenever the rate of return on capital, $r$, exceeds the economic growth rate, $g$. Historically, this ``$r > g$'' condition has driven wealth concentration: slow growth in Europe (about 1--1.5\%) combined with high savings rates produced high wealth-to-income ratios, whereas higher U.S.\ growth rates (2--3\%) moderated capital accumulation.
+
+\textbf{Role of shocks.} Major disruptive events --- wars, economic crises --- interrupted wealth accumulation in the early 20th century, particularly in Europe; recovery was slow owing to physical destruction, elevated public debt, and policy interventions such as taxation and regulation.
+
+\textbf{Elasticity of substitution.} The relationship between capital and labor is governed by the elasticity of substitution $\sigma$. A higher $\sigma$ (specifically, $\sigma > 1$) implies that capital can increasingly substitute for labor, enhancing returns to wealth relative to wages and thereby increasing inequality.
+
+\subsection{Policy and Societal Implications}
+
+\begin{enumerate}
+    \item \textbf{Taxation.} High taxes on capital and income significantly reduced inequality during the mid-20th century; conversely, tax cuts since the 1980s have contributed to growing disparities. Progressive taxation, including wealth taxes, has been proposed as a counter to rising inequality.
+    \item \textbf{Education and technology.} The ``race between education and technology'' shapes labor-income inequality: insufficient investment in education exacerbates skill gaps and wage disparities, while rising top executive pay (especially in the U.S.) further skews the labor-income distribution.
+    \item \textbf{Future projections.} With declining growth rates and rising international tax competition, wealth concentration may intensify, potentially restoring a form of ``patrimonial capitalism.'' Policy responses, societal norms, and institutional frameworks will play critical roles in determining future inequality trajectories.
+\end{enumerate}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{banerjee2006}
+Banerjee, A., Benabou, R., \& Mookerjee, D. (eds.). (2006). \emph{Understanding poverty}. Oxford University Press.
+
+\bibitem{bardhan2010}
+Bardhan, P. (2010). \emph{Awakening giants, feet of clay: Assessing the economic rise of China and India}. Oxford University Press.
+
+\bibitem{basu2007}
+Basu, K. (2007). \emph{The Oxford companion to economics in India}. Oxford University Press.
+
+\bibitem{dasgupta2007}
+Dasgupta, P. (2007). \emph{Economics: A very short introduction}. Oxford University Press.
+
+\bibitem{deaton2013}
+Deaton, A. (2013). \emph{The great escape: Health, wealth and the origins of inequality}. Princeton University Press.
+
+\bibitem{hirschman1992}
+Hirschman, A. (1992). \emph{Rival views of market society and other essays}. Ch. 3: ``Linkages in Economic Development''. Harvard University Press.
+
+\bibitem{hdr}
+Human Development Report. Relevant years.
+
+\bibitem{olson1996}
+Olson, M. (1996). Big bills left on the sidewalk: Why some nations are rich, and others poor. \emph{Journal of Economic Perspectives}, 10, 3--24.
+
+\bibitem{ostrom1990}
+Ostrom, E. (1990). \emph{Governing the commons: The evolution of institutions for collective action}. Cambridge University Press.
+
+\bibitem{piketty2014}
+Piketty, T., \& Saez, E. (2014). Inequality in the long run. \emph{Science}, 344.
+
+\bibitem{ray1998}
+Ray, D. (1998). \emph{Development economics}. Princeton University Press.
+
+\bibitem{rodrik2009}
+Rodrik, D. (2009). \emph{One economics, many recipes: Globalization, institutions and economic growth}. Ch. 1: ``Fifty Years of Growth (and lack thereof): An Interpretation''. Princeton University Press.
+
+\bibitem{sen2000}
+Sen, A. (2000). \emph{Development as freedom}. Oxford University Press.
+
+\bibitem{shleifer1993}
+Shleifer, A., \& Vishny, R. (1993). Corruption. \emph{Quarterly Journal of Economics}, 108, 599--617.
+
+\bibitem{todaro2015}
+Todaro, M., \& Smith, S. (2015). \emph{Economic Development}. Pearson.
+
+\end{thebibliography}
+
+\end{document}

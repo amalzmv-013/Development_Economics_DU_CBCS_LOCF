@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath, amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{float}
+\title{Corruption}
+\author{Amal Varghese}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent \textbf{Note:} The following sections are my handwritten notes transcribed based on the Delhi University CBCS LOCF BA Honors Curriculum for  Economics. The material synthesizes key concepts, historical contexts, comparative analyses, and readings covered in the curriculum.
+\end{abstract}
+\section{The Concept of Corruption}
+
+\textbf{Corruption} is the sale, by government officials, of government property for personal gain. Importantly, the goods involved are not demanded \emph{for the sake of} government officials; rather, they enable private agents to pursue economic activity they could not otherwise pursue. In developing countries, corruption can form a large part of GDP. Most formal studies of corruption are based on the \textbf{principal--agent model}, in which the principal is the top level of government and the agent is the official who takes the bribe from a private individual.
+
+\section{Modelling Corruption: The Principal--Agent Model}
+
+Consider a single, homogeneous government-produced good (say, a passport) with demand curve $D(p)$ from private agents. Assume officials who sell the good have had the opportunity to refuse sales (assumed away for simplicity), and that there is no risk of rejection. Under these assumptions, the government official behaves as a \textbf{monopolist} selling the good, with the objective of maximizing the value of bribes collected. Let the official price be $p$, and assume the cost of producing the good is immaterial to the official (a restrictive but simplifying assumption).
+
+\subsection{Case Without Theft}
+The official turns over the official price to the government and keeps the bribe. Here marginal cost, from the official's perspective, is $MC = p$, and the price paid by the buyer exceeds $p$ (i.e., $p + \text{bribe}$). Graphically, the official behaves as a monopolist facing marginal cost $p$, choosing quantity where $MR = MC = p$, and charging $P + \text{bribe}$ above the competitive price $p$.
+
+\subsection{Case With Theft}
+The official gives nothing to the government, simply hiding the sale, so marginal cost is $MC = 0$. The price paid by the buyer is then equal to or even \emph{lower} than the official price $p$: with theft, the official's effective marginal cost falls to zero, shifting the profit-maximizing bribe and output outward relative to the no-theft case.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{Figures/corruptionn.png}
+    \caption{Case without theft (left) and with theft (right)}
+\end{figure}
+\section{Penalizing Corruption}
+
+\begin{itemize}
+    \item Penalties change the \emph{level} of the bribe demanded but do not change the essence of the problem.
+    \item If the probability of detection and the penalty are independent of the bribe and of the number of people who pay it, officials charge the same bribe provided penalties are not too high.
+    \item If the expected penalty increases with the \emph{level} of the bribe, the official reduces the bribe and raises output.
+    \item If the expected penalty increases with the \emph{number of people} who are charged a bribe, the official reduces supply and raises the bribe.
+    \item Competition between officials ensures that the maximum possible bribes are collected.
+    \item \textbf{Corruption spread under theft:} if buyer $A$ can obtain the government service more cheaply than buyer $B$, buyer $A$ gains a competitive edge over $B$ in the product market. If $A$ bribes an official to reduce costs, $A$'s competitors must follow suit to remain competitive --- so corruption with theft spreads because non-observance of the law does not survive in a competitive environment. This suggests that the first step in reducing corruption should be to create an accounting system that prevents theft from the government.
+    \item The model above rests on two strong assumptions: (1) a buyer needs only one government good to conduct business, and (2) the official is a monopolist in the supply of that good. Issues arise when these assumptions fail --- in many cases a private agent needs several complementary government goods, and the agencies supplying them might collude, sell independently, or even compete with one another.
+\end{itemize}
+
+\section{Types of Corruption Schemes}
+
+The principal--agent model above is appropriate only for monarchies (a single, unified authority collecting bribes). Alternatives to the monarchy corruption scheme are prevalent in settings such as Africa, India, and post-communist Russia, where sellers act independently. Consider two complementary government-supplied goods, with quantities $x_1, x_2$, official prices set equal to marginal costs $MC_1, MC_2$, and bribe prices $P_1, P_2$, so the per-unit bribe on each good is $P_1 - MC_1$ and $P_2 - MC_2$.
+
+\subsection{Type 1: Joint Monopolist Agency}
+A single agency sets both bribe prices jointly, choosing $P_1, P_2$ to maximize total bribe revenue:
+\[
+MR_1 + MR_2 \cdot \frac{dx_2}{dx_1} = MC_1 .
+\]
+Since goods 1 and 2 are complements, $dx_2/dx_1 > 0$, so at the optimum $MR_1 < MC_1$. The joint monopolist therefore keeps the bribe on good 1 \emph{below} what it would otherwise charge, in order to expand demand for the complementary good 2 and raise profit from bribes on good 2 --- and, symmetrically, keeps the price of good 2 low as well.
+
+\subsection{Type 2: Independent Monopolists}
+If goods 1 and 2 are instead allocated by \emph{independent} agencies, each treats $dx_2/dx_1 = 0$, implying $MR_1 = MC_1$ at its own optimum. Because each independent agency ignores the effect of its own bribe on demand for the complementary good, it sets a \emph{higher} bribe than the joint-monopolist case, resulting in lower output and a lower \emph{aggregate} level of bribes --- hurting both agencies and buyers. This problem worsens under free entry into bribe collection, since the set of complementary goods is not fixed and agencies tend to proliferate as profitable corruption opportunities attract entry (given that property rights are not fully transferred to the buyer). In the limit, total bribes rise toward infinity while the sale of the underlying good falls toward zero.
+
+\subsection{Type 3: Competing Supplying Agencies}
+Here the market for each government-supplied good is competitive: each complementary good can be supplied by at least two government agencies. Since collusion between agents is difficult, bribe revenue tends to zero and output is highest.
+
+\subsection{Summary Comparison}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{Type 1 (Joint)} & \textbf{Type 2 (Independent)} & \textbf{Type 3 (Competing)} \\
+\midrule
+Level of bribes & Intermediate & Highest & Lowest \\
+Revenue from bribes & Higher & Lower & Lowest \\
+Output & --- & Lower & Highest \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of corruption schemes. Competition is best for efficiency, joint monopoly is second best, and independent monopoly is worst.}
+\end{table}
+
+\section{Corruption and Secrecy}
+
+The optimal level of corruption might, in principle, be positive; but existing corruption levels are generally detrimental to development, and developed countries tend to be less corrupt. The costs of secrecy, in addition to the inefficiency created directly by the bribe, include hostility to innovation and change.
+
+\subsection{Bribery vs.\ Taxes}
+A useful analogy: taxes are a markup on price that flows into the treasury, whereas bribes are a markup that flows into the pocket of the official (monopolist) charging them.
+
+\subsection{Worked Example: Green Cars and Red Cars}
+Let the import price be \$5M and demand be 10 cars, with consumer valuation at \$15M for red cars and \$10M for green cars.
+
+\begin{enumerate}
+    \item \textbf{Free imports:} only red cars are imported (higher valuation), so consumer surplus is $CS = (15-5)\times 10 = 100$.
+    \item \textbf{Import tax of \$10M:} the price of imports becomes \$15M; green cars cost \$15M against a valuation of \$10M, while red cars also face a price of \$15M against a valuation of \$15M, so $CS = (15-15)\times 10 = 0$ and government revenue $= 10 \times 10 = 100$. There is no efficiency loss here --- just a redistribution to government.
+    \item \textbf{Red cars banned:} \$5M can now be collected as a bribe for a free import license for green cars, so green cars are imported instead. Total bribes collected are $5 \times 10 = 50$, and social surplus \emph{declines} relative to the tax case --- i.e., the ban-plus-bribe outcome is strictly less efficient than an equivalent tax, since it induces a switch to the lower-valuation good while extracting a smaller total transfer.
+\end{enumerate}
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{banerjee2006}
+Banerjee, A., Benabou, R., \& Mookerjee, D. (eds.). (2006). \emph{Understanding poverty}. Oxford University Press.
+
+\bibitem{bardhan2010}
+Bardhan, P. (2010). \emph{Awakening giants, feet of clay: Assessing the economic rise of China and India}. Oxford University Press.
+
+\bibitem{basu2007}
+Basu, K. (2007). \emph{The Oxford companion to economics in India}. Oxford University Press.
+
+\bibitem{dasgupta2007}
+Dasgupta, P. (2007). \emph{Economics: A very short introduction}. Oxford University Press.
+
+\bibitem{deaton2013}
+Deaton, A. (2013). \emph{The great escape: Health, wealth and the origins of inequality}. Princeton University Press.
+
+\bibitem{hirschman1992}
+Hirschman, A. (1992). \emph{Rival views of market society and other essays}. Ch. 3: ``Linkages in Economic Development''. Harvard University Press.
+
+\bibitem{hdr}
+Human Development Report. Relevant years.
+
+\bibitem{olson1996}
+Olson, M. (1996). Big bills left on the sidewalk: Why some nations are rich, and others poor. \emph{Journal of Economic Perspectives}, 10, 3--24.
+
+\bibitem{ostrom1990}
+Ostrom, E. (1990). \emph{Governing the commons: The evolution of institutions for collective action}. Cambridge University Press.
+
+\bibitem{piketty2014}
+Piketty, T., \& Saez, E. (2014). Inequality in the long run. \emph{Science}, 344.
+
+\bibitem{ray1998}
+Ray, D. (1998). \emph{Development economics}. Princeton University Press.
+
+\bibitem{rodrik2009}
+Rodrik, D. (2009). \emph{One economics, many recipes: Globalization, institutions and economic growth}. Ch. 1: ``Fifty Years of Growth (and lack thereof): An Interpretation''. Princeton University Press.
+
+\bibitem{sen2000}
+Sen, A. (2000). \emph{Development as freedom}. Oxford University Press.
+
+\bibitem{shleifer1993}
+Shleifer, A., \& Vishny, R. (1993). Corruption. \emph{Quarterly Journal of Economics}, 108, 599--617.
+
+\bibitem{todaro2015}
+Todaro, M., \& Smith, S. (2015). \emph{Economic Development}. Pearson.
+
+\end{thebibliography}
+\end{document}
